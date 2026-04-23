@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}MiniBlog | Feedback{% endblock %}
+
+{% block content %}
+<html>
+<head>
+    <title>Feedback Form</title>
+</head>
+<body>
+
+<h1>Feedback Form</h1>
+
+{% if data %}
+    <h2>Submitted Feedback:</h2>
+    <p><strong>Name:</strong> {{ data.name }}</p>
+    <p><strong>Email:</strong> {{ data.email }}</p>
+    <p><strong>Rating:</strong> {{ data.rating }}</p>
+    <p><strong>Feedback:</strong> {{ data.feedback }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>
+
+{% endblock %}
+
+</body>
+</html>

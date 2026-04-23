@@ -1,0 +1,10 @@
+
+{% block title %}MiniBlog|Contact{% endblock %} 
+
+
+<form method = "POST" >
+    {% csrf_token %}
+    {{ form.as_ul }}
+    <input type="submit" value="submit">
+</form>
+{{content}}

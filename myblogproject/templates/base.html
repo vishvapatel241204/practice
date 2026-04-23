@@ -1,0 +1,68 @@
+{% load static %}
+<html>
+    <head>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <title>{{ blog_title }}</title>
+    </head>
+    <body>
+        <header>
+        <nav>
+            <div class="logo">Mini-Blog </div>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'post_detail' %}">Post detail</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'registration' %}">Registration</a></li>
+            </ul>
+            <div class="search">
+                <i class="fas fa-search"></i>
+                <input placeholder="Search...">
+            </div>
+        </nav>
+        </header>
+            </div>
+            
+            <main>
+                <h3>{{ blog_title }}</h3>
+                <p>{{ blog_tagline }}</p>
+
+                <br><br>
+                {% block content %}
+                {% endblock %}
+            </main>
+                
+            </div>
+        </div>
+
+        <footer>
+        <div class="footer-grid">
+            <div class="f1">
+                <h3>Django</h3>
+                <p>Simple modern design</p>
+            </div>
+            <div>
+                <h3>Links</h3>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'post_detail' %}">Post_Details</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <div class="f1">
+                <h3>Contact</h3>
+                <p>hello@django.com</p>
+                <p>+91 3456782344</p>
+            </div>
+        </div>
+        <div class="social">
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+        <p>&copy; 2026 Django Mini Blog</p>
+    </footer>
+        {% block cont %}
+        {% endblock %}
+    </body>
+</html>
